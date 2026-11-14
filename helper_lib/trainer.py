@@ -30,4 +30,36 @@ def train_model(model, train_loader, criterion, optimizer, device, num_epochs=10
         )
 
     return model
-    
+
+
+def train_diffusion(
+    model, data_loader, criterion, optimizer,
+    device="cpu", epochs=10
+):
+    model.to(device)
+
+    for epoch in range(epochs):
+        model.train()
+        total_loss = 0.0
+        total_images = 0
+
+        for images, _ in data_loader:
+            images = images.to(device)
+            loss = model.train_step(
+                images, optimizer, criterion
+            )
+
+            batch_size = images.size(0)
+            total_loss += loss * batch_size
+            total_images += batch_size
+
+        if total_images == 0:
+            raise ValueError("data_loader contains no images")
+
+        avg_loss = total_loss / total_images
+        print(
+            f"Epoch [{epoch + 1}/{epochs}], "
+            f"Diffusion loss: {avg_loss:.4f}"
+        )
+
+    return model

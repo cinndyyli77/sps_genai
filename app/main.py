@@ -1,3 +1,4 @@
+from app.cifar_api import router as cifar_router
 from fastapi import APIRouter
 from pydantic import BaseModel
 from app.rnn_model import LSTMTextGenerator
@@ -8,6 +9,7 @@ import spacy
 app = APIRouter()
 
 app.include_router(mnist_router)
+app.include_router(cifar_router)
 
 nlp = spacy.load("en_core_web_md")
 
