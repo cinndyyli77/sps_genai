@@ -1,4 +1,3 @@
-
 FROM python:3.11-slim
 
 WORKDIR /app
@@ -12,7 +11,8 @@ RUN pip install --no-cache-dir \
     pillow \
     torch \
     torchvision \
-    spacy
+    spacy \
+    transformers
 
 RUN python -m spacy download en_core_web_md
 

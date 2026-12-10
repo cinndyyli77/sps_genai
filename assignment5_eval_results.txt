@@ -1,0 +1,24 @@
+
+Question: What is a rainbow?
+Before RL (format score 0): A rainbow is a rainbow of colors, which are the colors of light, air, and water.
+
+Rainbows are a type of rainbow that can be seen in the sky or in the ground
+After RL (format score 1): - The rainbow is a symbol of unity and unity in the universe. It is a symbol of unity in the universe, and it represents the unity of all living things.
+
+The rainbow is a
+
+Question: Why do people use a budget?
+Before RL (format score 0): The budget is a tool that helps you plan for your budget. It helps you plan for your budget by providing a budget template that you can use to plan for your future expenses.
+
+The budget
+After RL (format score 0): -
+
+The budget is a tool that helps you plan for your budget. It helps you plan for your budget by providing a budget template that you can use to plan for your future expenses.
+
+Question: What does a thermometer measure?
+Before RL (format score 0): A thermometer measures the temperature of a liquid or gas. It is a measure of the pressure of the liquid or gas. It is used to measure the pressure of the air in a room.
+After RL (format score 1): - The thermometer measures the temperature of the air in a given location. It is used to measure the temperature of air in a given location. It is used to measure the temperature of air in a
+
+Held-out format matches
+Before RL: 0/3
+After RL: 2/3

@@ -32,6 +32,69 @@ def train_model(model, train_loader, criterion, optimizer, device, num_epochs=10
     return model
 
 
+def train_gan(model, data_loader, criterion, optimizer,
+              device="cpu", epochs=10):
+    # WGAN uses Wasserstein losses, so criterion is unused.
+    # optimizer contains separate generator and critic optimizers.
+    model.to(device)
+    opt_gen = optimizer["generator"]
+    opt_critic = optimizer["critic"]
+
+    n_critic = 5
+    clip_value = 0.01
+
+    for epoch in range(epochs):
+        model.train()
+        total_critic_loss = 0.0
+        total_gen_loss = 0.0
+
+        for real, _ in data_loader:
+            real = real.to(device)
+            batch_size = real.size(0)
+
+            # Train the critic.
+            for _ in range(n_critic):
+                noise = torch.randn(
+                    batch_size, model.z_dim, 1, 1, device=device
+                )
+                fake = model.generator(noise).detach()
+
+                loss_critic = (
+                    model.critic(fake).mean()
+                    - model.critic(real).mean()
+                )
+
+                opt_critic.zero_grad()
+                loss_critic.backward()
+                opt_critic.step()
+
+                with torch.no_grad():
+                    for p in model.critic.parameters():
+                        p.clamp_(-clip_value, clip_value)
+
+            # Train the generator.
+            noise = torch.randn(
+                batch_size, model.z_dim, 1, 1, device=device
+            )
+            fake = model.generator(noise)
+            loss_gen = -model.critic(fake).mean()
+
+            opt_gen.zero_grad()
+            loss_gen.backward()
+            opt_gen.step()
+
+            total_critic_loss += loss_critic.item()
+            total_gen_loss += loss_gen.item()
+
+        print(
+            f"Epoch [{epoch + 1}/{epochs}], "
+            f"Critic loss: {total_critic_loss / len(data_loader):.4f}, "
+            f"Generator loss: {total_gen_loss / len(data_loader):.4f}"
+        )
+
+    return model
+
+
 def train_diffusion(
     model, data_loader, criterion, optimizer,
     device="cpu", epochs=10
